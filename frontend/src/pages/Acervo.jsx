@@ -37,6 +37,10 @@ export default function Acervo() {
         autoFocus
       />
       <Mensagem erro={erro} />
+      {!carregando && livros.length > 0 && (
+        <p className="sutil">{livros.length} livro(s) encontrado(s)</p>
+      )}
+      
       {!carregando && livros.length === 0 && !erro && <p className="vazio">Nenhum livro encontrado.</p>}
       {livros.length > 0 && (
         <table className="tabela">
