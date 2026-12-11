@@ -77,3 +77,14 @@ test('rota inexistente retorna 404', async () => {
   const res = await request(app).get('/api/nao-existe');
   assert.equal(res.status, 404);
 });
+
+test('cadastro com senha curta retorna 400', async () => {
+  const res = await request(app).post('/api/auth/registro').send({ nome: 'Teste', email: 'teste@teste.com', senha: '123' });
+  assert.equal(res.status, 400);
+  assert.equal(res.body.detalhes[0].campo, 'senha');
+});
+
+test('leitor não pode ver o relatório de atrasos (403)', async () => {
+  const res = await request(app).get('/api/relatorios/atrasos').set('Authorization', `Bearer ${tokenLeitor}`);
+  assert.equal(res.status, 403);
+});
